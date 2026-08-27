@@ -1,0 +1,51 @@
+{
+  "name": "@souopablosilva/stripe-kit",
+  "version": "0.1.0",
+  "description": "Reusable, server-side Stripe billing primitives for Pablo's SaaS products.",
+  "type": "module",
+  "license": "MIT",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/souopablosilva/stripe-kit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/souopablosilva/stripe-kit/issues"
+  },
+  "homepage": "https://github.com/souopablosilva/stripe-kit#readme",
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "check": "tsc --noEmit",
+    "test": "vitest run",
+    "pack:check": "pnpm pack --pack-destination .artifacts",
+    "prepublishOnly": "pnpm build && pnpm test"
+  },
+  "dependencies": {
+    "stripe": "^22.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.7.0",
+    "typescript": "^5.9.3",
+    "vitest": "^2.1.4"
+  },
+  "packageManager": "pnpm@10.15.1"
+}
