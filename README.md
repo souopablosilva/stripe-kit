@@ -17,12 +17,14 @@ A Checkout Session deve ser criada no servidor e o cliente deve apenas navegar a
 
 ## Instalação
 
-O pacote é privado e publicado no GitHub Packages. Configure o projeto consumidor com uma `.npmrc` **sem token** versionada no repositório:
+O pacote é privado e publicado no GitHub Packages. Configure a autenticação em um arquivo de usuário **não versionado** (`~/.npmrc`) ou em configuração global do pnpm:
 
 ```ini
 @souopablosilva:registry=https://npm.pkg.github.com
 //npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
 ```
+
+Não coloque a linha de token em uma `.npmrc` commitada. Para projetos hospedados que não oferecem uma configuração global antes da instalação, gere um arquivo de autenticação temporário durante o build, configure-o como `NPM_CONFIG_USERCONFIG` apenas para o comando `pnpm install` e remova-o em seguida. Consulte [`AGENTS.md`](AGENTS.md) para o procedimento operacional completo.
 
 Em seguida, instale uma versão explícita:
 
