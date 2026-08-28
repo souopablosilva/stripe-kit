@@ -1,6 +1,6 @@
 {
   "name": "@souopablosilva/stripe-kit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Reusable, server-side Stripe billing primitives for Pablo's SaaS products.",
   "type": "module",
   "license": "MIT",

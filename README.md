@@ -27,7 +27,7 @@ O pacote é privado e publicado no GitHub Packages. Configure o projeto consumid
 Em seguida, instale uma versão explícita:
 
 ```bash
-pnpm add @souopablosilva/stripe-kit@0.1.0
+pnpm add @souopablosilva/stripe-kit@0.1.1
 ```
 
 Em ambientes locais e de implantação, injete `NODE_AUTH_TOKEN` com um token que possua `read:packages`. A documentação do GitHub determina autenticação para instalar pacotes privados e permite usar `GITHUB_TOKEN` em workflows que tenham permissão de leitura sobre o pacote.[2]
@@ -94,4 +94,3 @@ A biblioteca requer Node.js 20 ou superior e exporta ESM. Ela inclui a SDK `stri
 [2] [GitHub Docs — Working with the npm registry](https://docs.github.com/packages/working-with-a-github-packages-registry/working-with-the-npm-registry)
 
 [3] [Stripe — Receive Stripe events in your webhook endpoint](https://docs.stripe.com/webhooks)
-

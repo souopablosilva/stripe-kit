@@ -67,6 +67,9 @@ export type CheckoutReferences = {
   metadata: Stripe.Metadata;
 };
 
+/** A Checkout Session whose URL was verified before it was returned to the caller. */
+export type HostedCheckoutSession = Stripe.Checkout.Session & { url: string };
+
 export type SubscriptionReferences = {
   customerId: string;
   subscriptionId: string;
@@ -124,7 +127,7 @@ export function createBillingMetadata(input: {
 }
 
 /** Creates a hosted Stripe Checkout session with the shared ownership metadata. */
-export async function createCheckoutSession(input: CreateCheckoutSessionInput): Promise<Stripe.Checkout.Session> {
+export async function createCheckoutSession(input: CreateCheckoutSessionInput): Promise<HostedCheckoutSession> {
   const quantity = input.plan.quantity ?? 1;
   if (!Number.isInteger(quantity) || quantity < 1) throw new Error("A quantidade do plano deve ser um inteiro positivo.");
 
@@ -152,7 +155,7 @@ export async function createCheckoutSession(input: CreateCheckoutSessionInput): 
   );
 
   if (!session.url) throw new Error("A Stripe não retornou uma URL de Checkout.");
-  return session;
+  return session as HostedCheckoutSession;
 }
 
 /** Creates a short-lived customer portal URL after the SaaS has authenticated the customer. */
